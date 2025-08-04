@@ -1,0 +1,297 @@
+/* Importação da fonte e Reset Básico */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Tema Claro (Padrão) */
+    --bg-color: #f0f2f5;
+    --card-bg-color: #ffffff;
+    --text-primary: #1c1e21;
+    --text-secondary: #606770;
+    --border-color: #dddfe2;
+    --accent-color: #0866ff;
+    --accent-color-hover: #0058e0;
+    --success-color: #31a24c;
+    --success-color-hover: #2b8a40;
+    --error-color: #e73444;
+    --input-bg: #f5f6f7;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+    /* Tema Escuro */
+    --bg-color: #18191a;
+    --card-bg-color: #242526;
+    --text-primary: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --border-color: #3e4042;
+    --accent-color: #2374e1;
+    --accent-color-hover: #3982e4;
+    --success-color: #45bd62;
+    --success-color-hover: #58c772;
+    --error-color: #ff5252;
+    --input-bg: #3a3b3c;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Layout Principal */
+.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.sorter-card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    padding: 2rem;
+    transition: background-color 0.3s;
+}
+
+/* Cabeçalho e Seletor de Tema */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.header-content h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.header-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Seletor de Tema */
+.theme-switcher {
+    position: relative;
+}
+.theme-toggle-checkbox {
+    display: none;
+}
+.theme-toggle-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--input-bg);
+    border-radius: 50px;
+    cursor: pointer;
+    width: 50px;
+    height: 26px;
+    position: relative;
+    padding: 5px;
+}
+.theme-toggle-label::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--card-bg-color);
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+.theme-toggle-checkbox:checked + .theme-toggle-label::after {
+    transform: translateX(24px);
+}
+.sun, .moon { stroke: var(--text-secondary); }
+
+/* Formulário */
+.form-container {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Estilo do Input de Arquivo */
+input[type="file"] {
+    display: none;
+}
+.file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--input-bg);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.file-label:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+.file-label:hover svg {
+    stroke: var(--accent-color);
+}
+.file-name {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* Botão Principal */
+.submit-button {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.submit-button:hover {
+    background-color: var(--accent-color-hover);
+}
+
+/* Área de Resultados */
+#results-container {
+    margin-top: 2rem;
+}
+
+.results-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.groups-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.group-card {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.group-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.group-card ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.group-card li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+.group-card li:last-child {
+    border-bottom: none;
+}
+
+.resort-button {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+    background-color: var(--success-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.resort-button:hover {
+    background-color: var(--success-color-hover);
+}
+
+.error-message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--error-color);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Media Queries para Responsividade */
+@media (min-width: 640px) {
+    .groups-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .form-container {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: end;
+    }
+    /* Ocupa duas colunas no grid */
+    .form-container .form-group:first-child,
+    .form-container .submit-button {
+        grid-column: span 2;
+    }
+    .groups-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
